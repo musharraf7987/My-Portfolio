@@ -278,7 +278,7 @@ export function Resume() {
               size="lg"
               color="blue-gray"
               className="flex items-center gap-3 mt-8"
-              onClick={() => window.open("/resume_musharraf_ansari.pdf", "_blank")}
+              onClick={() => window.open("/Musharraf-CV.pdf", "_blank")}
               fullWidth
               placeholder={undefined}
               onPointerEnterCapture={undefined}
