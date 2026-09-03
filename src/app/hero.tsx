@@ -130,30 +130,30 @@ function Hero() {
           <div className="mt-6">
             <Typography
               variant="small"
-              className="font-normal !text-gray-500"
+              className="font-normal !text-gray-500 mb-3"
               placeholder={undefined}
               onPointerEnterCapture={undefined}
               onPointerLeaveCapture={undefined}
             >
-              Technologies I work with:{" "}
-              <span className="font-medium text-gray-700 space-x-3">
-                {[
-                  "React.js",
-                  "Next.js",
-                  "React Native",
-                  "TypeScript",
-                  "Tailwind CSS",
-                  "shadcn/ui",
-                ].map((tech) => (
-                  <span
-                    key={tech}
-                    className="inline-block bg-gray-100 px-3 py-1 rounded-lg"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </span>
+              Technologies I work with:
             </Typography>
+            <div className="flex flex-wrap gap-2">
+              {[
+                "React.js",
+                "Next.js",
+                "React Native",
+                "TypeScript",
+                "Tailwind CSS",
+                "shadcn/ui",
+              ].map((tech) => (
+                <span
+                  key={tech}
+                  className="inline-block bg-gray-100 px-3 py-1 rounded-lg text-sm font-medium text-gray-700"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
         <Image

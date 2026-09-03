@@ -1,16 +1,19 @@
     // app/api/contact/route.ts
     import { Resend } from 'resend';
 
-    const resend = new Resend('re_T6rDoCGt_ECjXGYAYYMGmNVu4uBMEuLPo');
+    const resend = new Resend(process.env.RESEND_API_KEY);
 
     export async function POST(req: Request) {
     try {
+        if (!process.env.RESEND_API_KEY) {
+          return Response.json({ error: 'Email service is not configured' }, { status: 500 });
+        }
         const body = await req.json();
         const { firstName, lastName, email, interest, message } = body;
 
-        const { data, error } = await resend.emails.send({
+        const emailPayload = {
         from: 'You Got An Interaction <onboarding@resend.dev>',
-        to: 'musharrafansari7987@gmail.com',
+        replyTo: email,
         subject: `Your Portfolio Got An interaction - ${interest}`,
         html: `
         <!DOCTYPE html>
@@ -77,10 +80,23 @@
           </body>
         </html>
       `
+        };
+
+        let { data, error } = await resend.emails.send({
+          ...emailPayload,
+          to: 'musharraf.code@gmail.com',
         });
 
+        // Resend test sender can only deliver to the account's verified inbox
         if (error) {
-        return Response.json({ error });
+          ({ data, error } = await resend.emails.send({
+            ...emailPayload,
+            to: 'musharrafansari7987@gmail.com',
+          }));
+        }
+
+        if (error) {
+          return Response.json({ error: error.message || error }, { status: 500 });
         }
 
         return Response.json({ success: true, data });
