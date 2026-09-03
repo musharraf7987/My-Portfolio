@@ -51,8 +51,8 @@ function Hero() {
             onPointerEnterCapture={undefined}
             onPointerLeaveCapture={undefined}
           >
-            Transforming Ideas into{" "}
-            <span className="text-black">Digital Reality</span>
+            Frontend & Mobile App{" "}
+            <span className="text-black">Developer</span>
           </Typography>
           <Typography
             variant="lead"
@@ -61,10 +61,11 @@ function Hero() {
             onPointerEnterCapture={undefined}
             onPointerLeaveCapture={undefined}
           >
-            I&apos;m Musharraf Ansari, a passionate Frontend Developer specializing
-            in React, Next.js, and modern web technologies. With expertise in
-            creating intuitive user experiences and scalable applications, I
-            bring creative solutions to complex problems.
+            I&apos;m Musharraf Ansari — a dedicated Frontend & Mobile App Developer
+            with hands-on experience building modern, responsive, and scalable web
+            and mobile applications using React.js, React Native, TypeScript, Next.js,
+            and TailwindCSS. Focused on delivering seamless user experiences across
+            web and mobile platforms.
           </Typography>
           <div className="grid">
             <Typography
@@ -139,9 +140,10 @@ function Hero() {
                 {[
                   "React.js",
                   "Next.js",
+                  "React Native",
                   "TypeScript",
                   "Tailwind CSS",
-                  "Material UI",
+                  "shadcn/ui",
                 ].map((tech) => (
                   <span
                     key={tech}

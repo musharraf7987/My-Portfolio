@@ -8,57 +8,78 @@ import {
   ArrowDownTrayIcon,
   LanguageIcon,
   SparklesIcon,
+  DevicePhoneMobileIcon,
+  CircleStackIcon,
+  WrenchScrewdriverIcon,
 } from "@heroicons/react/24/solid";
-import { Children } from "react";
 
 const EDUCATION_ITEMS = [
   {
-    icon: AcademicCapIcon,
-    title: "Bachelor of Technology in Artificial Intelligence and Data Science (AI & DS)",
-    period: "Aug 2021 - Aug 2025",
-    institution: " Jai Narain College of Technology",
-    children:
-      "Currently pursuing B-Tech in (AI & DS) with focus  practical programming skills.",
-  }
+    title: "Bachelor of Technology — Artificial Intelligence & Data Science",
+    period: "2021 – 2025",
+    institution: "Jai Narain College of Technology (RGPV University), Bhopal",
+    children: "Studied AI & DS with focus on practical programming, data structures, and software development.",
+  },
 ];
 
 const EXPERIENCE_ITEMS = [
   {
-    icon: CommandLineIcon,
-    title: "Personal Projects",
-    period: "Oct 2024 - Present",
+    title: "Software Developer",
+    company: "TechKun",
+    companyUrl: "https://techkun.vercel.app/",
+    location: "Bhopal, Madhya Pradesh, India",
+    period: "Jun 2025 – Jul 2026",
     children: [
-      "Built a Jira-like task management app using MERN stack",
-      "Developed job posting software with advanced cart functionalities",
-      "Created dedicated cart project using Next.js and Redux Toolkit",
+      "Architected and delivered a full-featured e-commerce platform from scratch — owning UX research, Figma wireframes, component architecture, API integration, and mobile-responsive implementation.",
+      "Engineered a library of reusable React components and custom hooks using shadcn/ui, reducing boilerplate and improving maintainability.",
+      "Spearheaded R&D initiatives — evaluating new libraries, frontend patterns, and AI tooling to keep the team aligned with modern industry standards.",
+      "Implemented advanced authentication (JWT, OAuth 2.0), dynamic routing, and SSG for content-heavy websites.",
+      "Integrated RESTful APIs and configured Webpack with linters, Husky, and ESLint for development workflows.",
+      "Owned end-to-end UI/UX design — producing user flows, interactive Figma prototypes, and scalable design systems.",
+      "Applied lazy loading and optimization techniques to reduce page size and load times.",
     ],
   },
   {
-    icon: BriefcaseIcon,
-    title: "Frontend Developer",
+    title: "Front End Developer",
     company: "Infomover Technologies",
-    period: "Feb 2024 - Jan 2025",
+    companyUrl: "https://infomovertech.com/",
+    location: "Vadodara, Gujarat, India",
+    period: "Feb 2024 – Jun 2025",
     children: [
-      "I contributed to the development of a workforce monitoring platform, focusing on mobile application development using React Native. By leveraging the framework’s capabilities, I ensured the app delivered a seamless and intuitive user experience, tailored to meet the platform's specific requirements.",
-      "I designed and developed the marketing website for a workforce monitoring platform, focusing on creating a visually appealing and user-friendly interface. This included crafting custom image content using Canva and shaping the overall design to align with the platform's branding. I also oversaw the implementation of the website using Next.js, ensuring responsiveness, performance, and a seamless user experience.",
-      "I contributed to a client project for a Singapore-based company, developing a pixel-perfect, responsive design using Salesforce Lightning Web Components (LWC) as the framework. Following a detailed Figma layout, I meticulously ensured that dimensions, spacing, and styles matched the design specifications. Over a 3-month period, I worked extensively with LWC to create modular and reusable components for HTML and CSS. I designed user interfaces that adhered to the Salesforce Lightning Design System (SLDS) and followed best practices, resulting in a visually appealing and engaging user experience. additionally, I collaborated with cross-functional teams to integrate LWC components seamlessly within the Salesforce ecosystem, optimizing workflows and data accessibility.",
-      "Focus on delivering intuitive and engaging user experiences",
+      "Designed and developed the marketing website for a workforce monitoring platform using Next.js, including creating image content on Canva.",
+      "Contributed to a Singapore-based client project, delivering pixel-perfect, responsive UI using Salesforce Lightning Web Components (LWC) based on detailed Figma layouts.",
+      "Built a cross-platform React Native mobile app for time monitoring, providing easy access to workforce data on mobile devices.",
+      "Created scalable design systems with reusable atomic components (Button, Input, Dropdown, Form Fields) using TypeScript and ES6.",
+      "Proficient in React + Tailwind CSS, specializing in theme variations and pixel-perfect design implementation.",
     ],
-  }
+  },
 ];
 
 const SKILLS_ITEMS = [
   {
     icon: CommandLineIcon,
-    title: "Technical Skills",
-    children:
-      "HTML, CSS, Java Script, Type Script, React JS, Next JS , React Native, Tailwind, Bootstrap, Material UI, Shadcn UI, Prime flex, Salesforce Lightning Web Component",
+    title: "Frontend",
+    children: "React.js, Next.js, JavaScript, TypeScript, HTML5, CSS3, RESTful APIs",
+  },
+  {
+    icon: DevicePhoneMobileIcon,
+    title: "Mobile Development",
+    children: "React Native, Expo, NativeBase, NativeWind, React Navigation",
   },
   {
     icon: SparklesIcon,
-    title: "Additional Skills",
-    children:
-      "Team Work, Creativity, Analytical Thinking, Problem-Solving, Time Management",
+    title: "UI & Styling",
+    children: "Tailwind CSS, Material UI, Bootstrap, shadcn/ui, PrimeReact, PrimeFlex",
+  },
+  {
+    icon: CircleStackIcon,
+    title: "Database",
+    children: "MongoDB, Supabase, MySQL, PostgreSQL",
+  },
+  {
+    icon: WrenchScrewdriverIcon,
+    title: "Tools & Design",
+    children: "Git, GitHub, Figma, Canva, Postman, Webpack, ESLint, Husky",
   },
   {
     icon: LanguageIcon,
@@ -89,9 +110,8 @@ export function Resume() {
             onPointerEnterCapture={undefined}
             onPointerLeaveCapture={undefined}
           >
-            With hands-on experience in modern web technologies and a passion
-            for creating exceptional user experiences, I bring ideas to life
-            through clean, efficient code.
+            Dedicated Frontend & Mobile App Developer with hands-on experience building modern, responsive, and scalable
+            web and mobile applications using React.js, React Native, TypeScript, Next.js, and TailwindCSS.
           </Typography>
         </div>
 
@@ -100,7 +120,6 @@ export function Resume() {
           {/* Left Column - Experience */}
           <div className="lg:col-span-8">
             <div className="space-y-12">
-              {/* Professional Experience */}
               <div>
                 <div className="flex items-center gap-4 mb-6">
                   <BriefcaseIcon className="h-8 w-8 text-blue-500" />
@@ -115,7 +134,7 @@ export function Resume() {
                   </Typography>
                 </div>
 
-                <div className="space-y-8">
+                <div className="space-y-10">
                   {EXPERIENCE_ITEMS.map((item, idx) => (
                     <div
                       key={idx}
@@ -132,16 +151,17 @@ export function Resume() {
                       >
                         {item.title}
                       </Typography>
-                      {item.company && (
-                        <Typography
-                          className="mb-2 text-blue-gray-800"
-                          placeholder={undefined}
-                          onPointerEnterCapture={undefined}
-                          onPointerLeaveCapture={undefined}
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
+                        <a
+                          href={item.companyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-600 hover:underline font-medium"
                         >
                           {item.company}
-                        </Typography>
-                      )}
+                        </a>
+                        <span className="text-gray-400 text-sm">— {item.location}</span>
+                      </div>
                       <Typography
                         variant="small"
                         className="mb-4 text-gray-600 font-semibold"
@@ -152,30 +172,19 @@ export function Resume() {
                         {item.period}
                       </Typography>
                       <div className="space-y-2">
-                        {Array.isArray(item.children) ? (
-                          item.children.map((point, i) => (
-                            <div key={i} className="flex gap-3">
-                              <span className="text-blue-500 font-bold">•</span>
-                              <Typography
-                                className="text-gray-700"
-                                placeholder={undefined}
-                                onPointerEnterCapture={undefined}
-                                onPointerLeaveCapture={undefined}
-                              >
-                                {point}
-                              </Typography>
-                            </div>
-                          ))
-                        ) : (
-                          <Typography
-                            className="text-gray-700"
-                            placeholder={undefined}
-                            onPointerEnterCapture={undefined}
-                            onPointerLeaveCapture={undefined}
-                          >
-                            {item.children}
-                          </Typography>
-                        )}
+                        {item.children.map((point, i) => (
+                          <div key={i} className="flex gap-3">
+                            <span className="text-blue-500 font-bold mt-0.5">•</span>
+                            <Typography
+                              className="text-gray-700 text-sm"
+                              placeholder={undefined}
+                              onPointerEnterCapture={undefined}
+                              onPointerLeaveCapture={undefined}
+                            >
+                              {point}
+                            </Typography>
+                          </div>
+                        ))}
                       </div>
                     </div>
                   ))}
@@ -185,7 +194,7 @@ export function Resume() {
           </div>
 
           {/* Right Column - Education & Skills */}
-          <div className="lg:col-span-4 space-y-12">
+          <div className="lg:col-span-4 space-y-10">
             {/* Education */}
             <div>
               <div className="flex items-center gap-4 mb-6">
@@ -201,7 +210,7 @@ export function Resume() {
                 </Typography>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-4">
                 {EDUCATION_ITEMS.map((item, idx) => (
                   <div key={idx}>
                     <Typography
@@ -215,7 +224,7 @@ export function Resume() {
                       {item.title}
                     </Typography>
                     <Typography
-                      className="text-gray-700 mb-1"
+                      className="text-gray-700 mb-1 text-sm"
                       placeholder={undefined}
                       onPointerEnterCapture={undefined}
                       onPointerLeaveCapture={undefined}
@@ -224,7 +233,7 @@ export function Resume() {
                     </Typography>
                     <Typography
                       variant="small"
-                      className="text-gray-600 mb-2"
+                      className="text-gray-600 mb-2 font-semibold"
                       placeholder={undefined}
                       onPointerEnterCapture={undefined}
                       onPointerLeaveCapture={undefined}
@@ -246,12 +255,24 @@ export function Resume() {
 
             {/* Skills */}
             <div>
+              <div className="flex items-center gap-4 mb-6">
+                <CommandLineIcon className="h-8 w-8 text-blue-500" />
+                <Typography
+                  variant="h4"
+                  color="blue-gray"
+                  placeholder={undefined}
+                  onPointerEnterCapture={undefined}
+                  onPointerLeaveCapture={undefined}
+                >
+                  Skills
+                </Typography>
+              </div>
               {SKILLS_ITEMS.map((item, idx) => (
-                <div key={idx} className="mb-8">
+                <div key={idx} className="mb-6">
                   <Typography
-                    variant="h5"
+                    variant="h6"
                     color="blue-gray"
-                    className="mb-4 flex items-center gap-2"
+                    className="mb-3 flex items-center gap-2"
                     placeholder={undefined}
                     onPointerEnterCapture={undefined}
                     onPointerLeaveCapture={undefined}
@@ -263,7 +284,7 @@ export function Resume() {
                     {item.children.split(", ").map((skill) => (
                       <span
                         key={skill}
-                        className="px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium"
+                        className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium"
                       >
                         {skill}
                       </span>
@@ -277,7 +298,7 @@ export function Resume() {
             <Button
               size="lg"
               color="blue-gray"
-              className="flex items-center gap-3 mt-8"
+              className="flex items-center gap-3"
               onClick={() => window.open("/Musharraf-CV.pdf", "_blank")}
               fullWidth
               placeholder={undefined}

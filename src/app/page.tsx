@@ -17,9 +17,9 @@ export default function Portfolio() {
       <Navbar />
       <Hero />
       {/* <Clients /> */}
+      <Resume />
       <Skills />
       <Projects />
-      <Resume />
       {/* <Testimonial /> */}
       {/* <PopularClients /> */}
       <ContactForm />
