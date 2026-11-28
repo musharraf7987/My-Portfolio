@@ -1,21 +1,50 @@
-    // app/api/contact/route.ts
-    import { Resend } from 'resend';
+import { Resend } from "resend";
 
-    const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = new Resend(process.env.RESEND_API_KEY);
 
-    export async function POST(req: Request) {
-    try {
-        if (!process.env.RESEND_API_KEY) {
-          return Response.json({ error: 'Email service is not configured' }, { status: 500 });
-        }
-        const body = await req.json();
-        const { firstName, lastName, email, interest, message } = body;
+/** Resend test mode only allows the account owner email until a domain is verified. */
+const TO_EMAIL =
+  process.env.CONTACT_TO_EMAIL || "musharrafansari7987@gmail.com";
 
-        const emailPayload = {
-        from: 'You Got An Interaction <onboarding@resend.dev>',
-        replyTo: email,
-        subject: `Your Portfolio Got An interaction - ${interest}`,
-        html: `
+export async function POST(req: Request) {
+  try {
+    if (!process.env.RESEND_API_KEY) {
+      return Response.json(
+        { error: "Missing RESEND_API_KEY" },
+        { status: 500 },
+      );
+    }
+
+    const body = await req.json();
+    const esc = (v: unknown) =>
+      String(v ?? "").replace(
+        /[&<>"']/g,
+        (c) =>
+          ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          })[c] as string,
+      );
+
+    const firstName = esc(body.firstName);
+    const lastName = esc(body.lastName);
+    const email = esc(body.email);
+    const interest = esc(body.interest);
+    const message = esc(body.message).split("\n").join("<br>");
+
+    if (!email || !message) {
+      return Response.json({ error: "Missing required fields" }, { status: 400 });
+    }
+
+    const { data, error } = await resend.emails.send({
+      from: "Musharraf Ansari Portfolio <onboarding@resend.dev>",
+      to: TO_EMAIL,
+      replyTo: String(body.email ?? "").trim() || undefined,
+      subject: `Portfolio contact — ${interest || "New message"}`,
+      html: `
         <!DOCTYPE html>
         <html>
           <head>
@@ -28,43 +57,30 @@
               <tr>
                 <td style="padding: 40px 0;">
                   <table width="600" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" align="center" style="border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                    <!-- Header -->
                     <tr>
                       <td style="padding: 40px 30px; background-color: #1a1a1a; border-radius: 10px 10px 0 0;">
                         <h1 style="color: #ffffff; margin: 0; font-size: 24px;">New Portfolio Interaction</h1>
                         <p style="color: #9ca3af; margin: 10px 0 0 0; font-size: 16px;">Someone is interested in your work!</p>
                       </td>
                     </tr>
-                    
-                    <!-- Content -->
                     <tr>
                       <td style="padding: 40px 30px;">
-                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                        <h2 style="color: #1a1a1a; margin: 0 0 20px 0; font-size: 20px;">Contact Details</h2>
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #f8fafc; border-radius: 8px; margin-bottom: 20px;">
                           <tr>
-                            <td style="padding-bottom: 30px;">
-                              <h2 style="color: #1a1a1a; margin: 0 0 20px 0; font-size: 20px;">Contact Details</h2>
-                              
-                              <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #f8fafc; border-radius: 8px; margin-bottom: 20px;">
-                                <tr>
-                                  <td style="padding: 20px;">
-                                    <p style="margin: 0 0 10px 0;"><strong style="color: #4b5563;">Name:</strong> <span style="color: #1a1a1a;">${firstName} ${lastName}</span></p>
-                                    <p style="margin: 0 0 10px 0;"><strong style="color: #4b5563;">Email:</strong> <span style="color: #1a1a1a;">${email}</span></p>
-                                    <p style="margin: 0;"><strong style="color: #4b5563;">Interest:</strong> <span style="color: #1a1a1a; background-color: #e5e7eb; padding: 4px 10px; border-radius: 15px; font-size: 14px;">${interest}</span></p>
-                                  </td>
-                                </tr>
-                              </table>
-                              
-                              <h2 style="color: #1a1a1a; margin: 30px 0 20px 0; font-size: 20px;">Message</h2>
-                              <div style="background-color: #f8fafc; border-radius: 8px; padding: 20px;">
-                                <p style="margin: 0; color: #1a1a1a; line-height: 1.6;">${message}</p>
-                              </div>
+                            <td style="padding: 20px;">
+                              <p style="margin: 0 0 10px 0;"><strong style="color: #4b5563;">Name:</strong> <span style="color: #1a1a1a;">${firstName} ${lastName}</span></p>
+                              <p style="margin: 0 0 10px 0;"><strong style="color: #4b5563;">Email:</strong> <span style="color: #1a1a1a;">${email}</span></p>
+                              <p style="margin: 0;"><strong style="color: #4b5563;">Interest:</strong> <span style="color: #1a1a1a; background-color: #e5e7eb; padding: 4px 10px; border-radius: 15px; font-size: 14px;">${interest}</span></p>
                             </td>
                           </tr>
                         </table>
+                        <h2 style="color: #1a1a1a; margin: 30px 0 20px 0; font-size: 20px;">Message</h2>
+                        <div style="background-color: #f8fafc; border-radius: 8px; padding: 20px;">
+                          <p style="margin: 0; color: #1a1a1a; line-height: 1.6;">${message}</p>
+                        </div>
                       </td>
                     </tr>
-                    
-                    <!-- Footer -->
                     <tr>
                       <td style="padding: 30px; background-color: #f8fafc; border-radius: 0 0 10px 10px; border-top: 1px solid #e5e7eb;">
                         <p style="margin: 0; color: #6b7280; font-size: 14px; text-align: center;">
@@ -79,28 +95,21 @@
             </table>
           </body>
         </html>
-      `
-        };
+      `,
+    });
 
-        let { data, error } = await resend.emails.send({
-          ...emailPayload,
-          to: 'musharraf.code@gmail.com',
-        });
-
-        // Resend test sender can only deliver to the account's verified inbox
-        if (error) {
-          ({ data, error } = await resend.emails.send({
-            ...emailPayload,
-            to: 'musharrafansari7987@gmail.com',
-          }));
-        }
-
-        if (error) {
-          return Response.json({ error: error.message || error }, { status: 500 });
-        }
-
-        return Response.json({ success: true, data });
-    } catch (error) {
-        return Response.json({ error: 'Error sending email' }, { status: 500 });
+    if (error) {
+      console.error("Resend error:", error);
+      const status =
+        "statusCode" in error && typeof (error as { statusCode?: unknown }).statusCode === "number"
+          ? (error as { statusCode: number }).statusCode
+          : 502;
+      return Response.json({ error: error.message || error }, { status });
     }
-    }
+
+    return Response.json({ success: true, data });
+  } catch (error) {
+    console.error("Contact API error:", error);
+    return Response.json({ error: "Error sending email" }, { status: 500 });
+  }
+}

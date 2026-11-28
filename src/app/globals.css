@@ -1,3 +1,443 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@source not "../../demo-use-components";
+
+/* ------------------------------------------------------------------------
+   Theme: one source of truth. `.dark` on <html> flips every token.
+   Light = paper white, dark = true black. Both are first-class.
+   ------------------------------------------------------------------------ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant pointer-coarse (@media (pointer: coarse));
+@custom-variant pointer-fine (@media (pointer: fine));
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.993 0 0);
+  --foreground: oklch(0.16 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0 0);
+  --primary: oklch(0.18 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.965 0 0);
+  --secondary-foreground: oklch(0.2 0 0);
+  --muted: oklch(0.962 0 0);
+  --muted-foreground: oklch(0.47 0 0);
+  --accent: oklch(0.962 0 0);
+  --accent-foreground: oklch(0.2 0 0);
+  --border: oklch(0.9 0 0);
+  --input: oklch(0.9 0 0);
+  --ring: oklch(0.55 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --success: oklch(0.6 0.16 149);
+  --warning: oklch(0.769 0.165 70.08);
+
+  /* Per-option accent. Overridden by [data-option] wrappers. */
+  --color-brand: oklch(0.55 0.2 262);
+  --brand-soft: color-mix(in oklch, var(--color-brand) 14%, transparent);
+
+  --bubble-received: #e9e9eb;
+  --bubble-received-foreground: #000000;
+  --blue: #0a7cff;
+  --blue-foreground: #ffffff;
+
+  /* Motion system (mirrors src/lib/ease.ts) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 700ms;
+  --motion-dur-fast: var(--dur-fast);
+
+  /* Navigation compass + other components that speak --color-* */
+  --color-bg: var(--background);
+  --color-fg: var(--foreground);
+  --color-surface: var(--card);
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: oklch(0.115 0 0);
+  --foreground: oklch(0.975 0 0);
+  --card: oklch(0.165 0 0);
+  --card-foreground: oklch(0.975 0 0);
+  --popover: oklch(0.18 0 0);
+  --popover-foreground: oklch(0.975 0 0);
+  --primary: oklch(0.96 0 0);
+  --primary-foreground: oklch(0.16 0 0);
+  --secondary: oklch(0.22 0 0);
+  --secondary-foreground: oklch(0.975 0 0);
+  --muted: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.22 0 0);
+  --accent-foreground: oklch(0.975 0 0);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.65 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(0.723 0.192 149.58);
+  --warning: oklch(0.828 0.189 84.429);
+
+  --color-brand: oklch(0.74 0.14 255);
+
+  --bubble-received: #26262a;
+  --bubble-received-foreground: #ffffff;
+
+  color-scheme: dark;
+}
+
+/* Option accents ---------------------------------------------------------- */
+[data-option="1"] {
+  --color-brand: oklch(0.52 0.19 258);
+}
+.dark [data-option="1"],
+.dark[data-option="1"] {
+  --color-brand: oklch(0.78 0.12 250);
+}
+[data-option="2"] {
+  --color-brand: oklch(0.52 0.19 250);
+  background: var(--background);
+}
+.dark [data-option="2"] {
+  --color-brand: oklch(0.78 0.14 250);
+}
+/* On <html>, so the page edge and scrollbar gutter are the same black. */
+.dark:has([data-option="2"]) {
+  --background: oklch(0.075 0 0);
+  --card: oklch(0.135 0.02 250);
+  --popover: oklch(0.15 0.02 250);
+  --muted: oklch(0.18 0.022 250);
+  --secondary: oklch(0.2 0.024 250);
+  --accent: oklch(0.2 0.024 250);
+  --border: oklch(0.8 0.08 250 / 15%);
+  --input: oklch(0.8 0.08 250 / 18%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-brand: var(--color-brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-bubble-sent: var(--blue);
+  --color-bubble-sent-foreground: var(--blue-foreground);
+  --color-bubble-received: var(--bubble-received);
+  --color-bubble-received-foreground: var(--bubble-received-foreground);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-heading: var(--font-sans);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Fluid type scale (360px → 1600px viewport) */
+  --text-fluid-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.8rem);
+  --text-fluid-sm: clamp(0.84rem, 0.8rem + 0.15vw, 0.95rem);
+  --text-fluid-base: clamp(1rem, 0.95rem + 0.22vw, 1.15rem);
+  --text-fluid-lg: clamp(1.15rem, 1.05rem + 0.45vw, 1.5rem);
+  --text-fluid-xl: clamp(1.4rem, 1.2rem + 0.9vw, 2.2rem);
+  --text-fluid-2xl: clamp(1.9rem, 1.5rem + 1.9vw, 3.6rem);
+  --text-fluid-3xl: clamp(2.5rem, 1.8rem + 3.2vw, 5.6rem);
+  --text-fluid-display: clamp(3.1rem, 1.6rem + 6.6vw, 10rem);
+  --text-fluid-mega: clamp(4.5rem, 1rem + 15vw, 22rem);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--marquee-duration, 40s) linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap, 1rem)));
+    }
+  }
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap, 1rem)));
+    }
+  }
+}
+
+/* Plain hex: read in JS and painted into canvas. */
+[data-slot="qr-code"] {
+  --qr-ink: #0a0a0a;
+  --qr-paper: #ffffff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scrollbar-gutter: stable;
+  }
+
+  /* "clip" (not "hidden") so sticky/pinned scenes keep working while
+     decorative overhang (rotating hero, hover popovers) never scrolls sideways. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    @apply min-h-svh bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+@utility transition-ring {
+  transition-property: color, background-color, border-color, box-shadow, outline-color, outline-offset;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out-expo);
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0ms;
+  }
+}
+
+/* Theme switches cross-fade surfaces (the circular reveal runs on top
+   when View Transitions are available). */
+html.theme-fading,
+html.theme-fading *,
+html.theme-fading *::before,
+html.theme-fading *::after {
+  transition:
+    background-color 450ms var(--ease-out-expo),
+    border-color 450ms var(--ease-out-expo),
+    color 450ms var(--ease-out-expo),
+    fill 450ms var(--ease-out-expo) !important;
+}
+
+/* ------------------------------------------------------------------------
+   Scroll-driven animation (CSS first, JS fallback in <ScrollFillText /> and
+   <ScrollProgress />). Only transform/opacity are animated.
+   ------------------------------------------------------------------------ */
+
+@keyframes sd-fill {
+  from {
+    opacity: 0.14;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sd-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 2.5rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sd-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes sd-parallax {
+  from {
+    transform: translate3d(0, var(--parallax-from, -8%), 0);
+  }
+  to {
+    transform: translate3d(0, var(--parallax-to, 8%), 0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sd-fill-word {
+      animation: sd-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 42%;
+    }
+    .sd-rise {
+      animation: sd-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    .sd-parallax {
+      animation: sd-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .sd-progress {
+      animation: sd-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes wall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Sections focused programmatically (ScrollLink) don't need a ring. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Live bento tiles take their light from the option's brand colour. */
+.bento-vars {
+  --bento-light: var(--color-brand);
+  --bento-tint: color-mix(in oklab, var(--bento-light) 22%, transparent);
+  --glow: color-mix(in oklab, var(--bento-light) 26%, transparent);
+  --highlight: rgba(255, 255, 255, 0.65);
+}
+.dark .bento-vars {
+  --highlight: rgba(255, 255, 255, 0.07);
+}
+@keyframes bento-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* The pull cord hangs from the top right. */
+.pullcord-site {
+  --pullcord-top: 0px;
+  --pullcord-right: 0.75rem;
+  --pullcord-z: 66;
+}
+
+/* Lordicon (gaylord-icons): every painted shape follows currentColor, so icons
+   repaint with the theme. Lottie writes shape colours as rgb(...) and mask
+   shapes as hex, so masks are left alone; white knock-outs stay white. */
+@layer components {
+  /* In a layer so Tailwind utilities like `hidden` still win. */
+  .lord-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+    line-height: 0;
+  }
+}
+.lord-icon .lordicon {
+  pointer-events: none;
+}
+.lord-icon svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.lord-icon svg [stroke^="rgb("]:not([stroke="rgb(255,255,255)"]) {
+  stroke: currentColor;
+}
+.lord-icon svg [fill^="rgb("]:not([fill="rgb(255,255,255)"]) {
+  fill: currentColor;
+}
+
+/* Marquee helpers */
+@utility pause-on-hover {
+  &:hover * {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Grain overlay used by some heroes */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+}
+.dark .grain {
+  opacity: 0.09;
+}

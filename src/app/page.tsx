@@ -1,29 +1,14 @@
-// components
-import { Navbar, Footer } from "@/components";
+import type { Metadata } from "next";
+import { site } from "@/content/portfolio";
+import { Editorial } from "./option1/editorial";
 
-// sections
-import Hero from "./hero";
-import Clients from "./clients";
-import Skills from "./skills";
-import Testimonial from "./testimonial";
-import PopularClients from "./popular-clients";
-import ContactForm from "./contact-form";
-import { Projects } from "./projects";
-import { Resume } from "./resume";
+export const metadata: Metadata = {
+  title: { absolute: site.title },
+  description: site.description,
+  alternates: { canonical: "/" },
+};
 
-export default function Portfolio() {
-  return (
-    <>
-      <Navbar />
-      <Hero />
-      {/* <Clients /> */}
-      <Resume />
-      <Skills />
-      <Projects />
-      {/* <Testimonial /> */}
-      {/* <PopularClients /> */}
-      <ContactForm />
-      <Footer />
-    </>
-  );
+/** src/middleware.ts picks a design for "/". This is only the fallback if it doesn't run. */
+export default function Home() {
+  return <Editorial />;
 }

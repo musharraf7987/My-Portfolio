@@ -1,0 +1,179 @@
+/* Ported from ui/download-button (styled-components) → plain, scoped CSS.
+   Colours now come from the theme tokens; timing uses the shared curves. */
+.dlb {
+  --dlb-c: var(--foreground);
+  --dlb-on: var(--background);
+  --dlb-done: var(--success);
+  --dlb-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+}
+.dlb__label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 196px;
+  padding: 5px;
+  border: 1.5px solid var(--dlb-c);
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--dlb-c);
+  text-decoration: none;
+  transition: width 0.45s var(--dlb-ease), border-color 0.3s var(--dlb-ease), transform 0.2s var(--dlb-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.dlb__label:active {
+  transform: scale(0.97);
+}
+.dlb__label:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 4px;
+}
+.dlb__label::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--dlb-c);
+  opacity: 0;
+  visibility: hidden;
+}
+.dlb__title {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: opacity 0.3s var(--dlb-ease), right 0.3s var(--dlb-ease);
+}
+.dlb__title--done {
+  opacity: 0;
+  visibility: hidden;
+}
+.dlb__circle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--dlb-c);
+  color: var(--dlb-on);
+  overflow: hidden;
+  transition: transform 0.3s var(--dlb-ease);
+}
+.dlb__label:hover .dlb__circle {
+  transform: translateY(2px);
+}
+.dlb__icon {
+  position: absolute;
+  width: 26px;
+  transition: opacity 0.3s ease;
+}
+.dlb__square {
+  position: absolute;
+  width: 14px;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--dlb-on);
+  opacity: 0;
+  visibility: hidden;
+}
+.dlb__circle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0;
+  background: color-mix(in oklch, var(--dlb-on) 35%, var(--dlb-c));
+}
+
+/* Running */
+.dlb[data-state="running"] .dlb__label {
+  width: 56px;
+  animation: dlb-installed 0.4s var(--dlb-ease) 3.2s forwards;
+}
+.dlb[data-state="running"] .dlb__label::before {
+  animation: dlb-rotate 2.8s ease-in-out 0.4s forwards;
+}
+.dlb[data-state="running"] .dlb__circle {
+  rotate: 180deg;
+  animation: dlb-pulse 1s forwards, dlb-circle-out 0.2s ease 3.2s forwards;
+}
+.dlb[data-state="running"] .dlb__circle::before {
+  animation: dlb-fill 2.8s ease-in-out forwards;
+}
+.dlb[data-state="running"] .dlb__icon {
+  opacity: 0;
+}
+.dlb[data-state="running"] .dlb__square {
+  opacity: 1;
+  visibility: visible;
+}
+.dlb[data-state="running"] .dlb__title--idle {
+  opacity: 0;
+  visibility: hidden;
+}
+.dlb[data-state="running"] .dlb__title--done {
+  animation: dlb-show 0.4s var(--dlb-ease) 3.2s forwards;
+}
+
+/* Finished: stays as an "Open" link */
+.dlb[data-state="done"] .dlb__label {
+  width: 156px;
+  border-color: var(--dlb-done);
+  justify-content: center;
+}
+.dlb[data-state="done"] .dlb__circle {
+  display: none;
+}
+.dlb[data-state="done"] .dlb__title--idle {
+  display: none;
+}
+.dlb[data-state="done"] .dlb__title--done {
+  opacity: 1;
+  visibility: visible;
+  position: static;
+  translate: none;
+  padding: 11px 0;
+}
+
+@keyframes dlb-pulse {
+  0% { scale: 0.95; box-shadow: 0 0 0 0 color-mix(in oklch, var(--dlb-c) 60%, transparent); }
+  70% { scale: 1; box-shadow: 0 0 0 16px transparent; }
+  100% { scale: 0.95; box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes dlb-fill {
+  to { height: 100%; }
+}
+@keyframes dlb-rotate {
+  0% { transform: rotate(-90deg) translate(26px) rotate(0); opacity: 1; visibility: visible; }
+  99% { transform: rotate(270deg) translate(26px) rotate(270deg); opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes dlb-installed {
+  to { width: 156px; border-color: var(--dlb-done); }
+}
+@keyframes dlb-circle-out {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes dlb-show {
+  to { opacity: 1; visibility: visible; right: 50%; translate: 50% -50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dlb *,
+  .dlb *::before,
+  .dlb__label::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

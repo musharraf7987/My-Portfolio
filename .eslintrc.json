@@ -1,3 +1,18 @@
 {
-  "extends": "next/core-web-vitals"
+  "extends": "next/core-web-vitals",
+  "ignorePatterns": ["demo-use-components/**", ".next/**"],
+  "overrides": [
+    {
+      "files": [
+        "src/components/ui/**",
+        "src/components/reactbits/**",
+        "src/components/pixel-perfect/**",
+        "src/components/kokonutui/**",
+        "src/components/pinui/**"
+      ],
+      "rules": {
+        "@next/next/no-img-element": "off"
+      }
+    }
+  ]
 }

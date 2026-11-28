@@ -26,14 +26,28 @@ yarn-error.log*
 
 # local env files
 .env*.local
+.env
 
 # vercel
 .vercel
+.vercel-build-test
+
+# ide
+.idea/
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 
-package-lock.json
 pnpm-lock.yaml
 yarn.lock
+# Unused / oversized assets not needed for this portfolio
+/public/image/mawjood*
+/public/image/mawjoodapp*
+/public/image/wakanda*
+/public/image/wakandabooks*
+/public/image/ecency*
+/public/image/happening*
+/public/image/wks*
+/public/demo-media/
+/public/Usaid CV.pdf
