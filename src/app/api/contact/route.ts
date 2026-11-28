@@ -1,19 +1,21 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 /** Resend test mode only allows the account owner email until a domain is verified. */
 const TO_EMAIL =
   process.env.CONTACT_TO_EMAIL || "musharrafansari7987@gmail.com";
 
 export async function POST(req: Request) {
   try {
-    if (!process.env.RESEND_API_KEY) {
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
       return Response.json(
         { error: "Missing RESEND_API_KEY" },
         { status: 500 },
       );
     }
+
+    // Lazy init so `next build` does not crash when the key is absent at build time.
+    const resend = new Resend(apiKey);
 
     const body = await req.json();
     const esc = (v: unknown) =>
