@@ -1,5 +1,9 @@
+const path = require("path");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Parent folders also have package-lock.json; pin tracing to this app.
+  outputFileTracingRoot: path.join(__dirname),
   images: {
     formats: ["image/avif", "image/webp"],
     // Project screenshots are huge (up to 4000px PNG); cap what we ever serve.
