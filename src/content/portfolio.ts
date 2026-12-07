@@ -109,6 +109,11 @@ const META: Record<string, ProjectMeta> = {
     kind: "Marketing site",
     tone: { light: "#E0DCD3", dark: "#25221C" },
   },
+  "ghar-dekho": {
+    tagline: "One marketplace, two APKs — consumer discovery plus admin ops for listings, KYC and payments.",
+    kind: "Mobile platform",
+    tone: { light: "#E4E0D8", dark: "#1F2430" },
+  },
 };
 
 const FALLBACK_META: ProjectMeta = {
@@ -134,6 +139,7 @@ function yearOf(duration?: string) {
 }
 
 const ORDER = [
+  "ghar-dekho",
   "kavengo",
   "career-bridge",
   "hiretalentt",
@@ -158,6 +164,7 @@ export const projects: RichProject[] = ORDER.map((id) => PROJECTS.find((p) => p.
 
 /** Peel through the deck */
 const FEATURED = [
+  "ghar-dekho",
   "kavengo",
   "career-bridge",
   "hiretalentt",
@@ -167,6 +174,7 @@ const FEATURED = [
 
 /** Also shipped — full project list */
 const ALSO_SHIPPED = [
+  "ghar-dekho",
   "kavengo",
   "career-bridge",
   "hiretalentt",
